@@ -1,7 +1,8 @@
 import { Metadata } from "next";
-import { getTranslations, unstable_setRequestLocale } from "next-intl/server";
+import { unstable_setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { SITE_CONFIG, CITIES } from "@/lib/constants";
+import { buildAlternates, OG_IMAGE } from "@/lib/seo";
 import { MedicalBusinessJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import CityPageClient from "./CityPageClient";
 
@@ -47,11 +48,10 @@ export async function generateMetadata({
     openGraph: {
       title,
       description,
-      url: `${SITE_CONFIG.url}/ambulance-${city.slug}`,
+      url: `${SITE_CONFIG.url}${locale === "ar" ? "" : `/${locale}`}/ambulance-${city.slug}`,
+      images: [OG_IMAGE],
     },
-    alternates: {
-      canonical: `${SITE_CONFIG.url}/ambulance-${city.slug}`,
-    },
+    alternates: buildAlternates(locale, `/ambulance-${city.slug}`),
   };
 }
 

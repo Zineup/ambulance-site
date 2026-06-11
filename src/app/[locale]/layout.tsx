@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import FloatingCTA from "@/components/FloatingCTA";
 import { Nunito, Noto_Sans_Arabic } from "next/font/google";
 import type { Metadata, Viewport } from "next";
+import { OG_IMAGE } from "@/lib/seo";
 import "@/app/globals.css";
 
 const nunito = Nunito({
@@ -52,19 +53,17 @@ export const metadata: Metadata = {
     description:
       "Service d'ambulance privée à Casablanca. Transport médicalisé, urgences, rapatriement sanitaire. Disponible 24h/24 7j/7.",
     url: "https://casaambulance.ma",
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "Casa Ambulance - Ambulance Privée Casablanca",
     description:
       "Transport médicalisé et ambulance privée 24h/24 à Casablanca. Appelez maintenant !",
+    images: [OG_IMAGE.url],
   },
   icons: {
-    icon: [
-      { url: "/favicon.svg", type: "image/svg+xml" },
-      { url: "/favicon.ico", sizes: "any" },
-    ],
-    apple: "/apple-touch-icon.png",
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
   },
   other: {
     "google": "notranslate",

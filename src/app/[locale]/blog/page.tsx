@@ -1,6 +1,7 @@
 import { Metadata } from "next";
-import { getTranslations, unstable_setRequestLocale } from "next-intl/server";
+import { unstable_setRequestLocale } from "next-intl/server";
 import { SITE_CONFIG } from "@/lib/constants";
+import { buildAlternates, OG_IMAGE } from "@/lib/seo";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import BlogListClient from "./BlogListClient";
 
@@ -26,8 +27,13 @@ export async function generateMetadata({
   return {
     title,
     description,
-    openGraph: { title, description, url: `${SITE_CONFIG.url}/blog` },
-    alternates: { canonical: `${SITE_CONFIG.url}/blog` },
+    openGraph: {
+      title,
+      description,
+      url: `${SITE_CONFIG.url}${locale === "ar" ? "" : `/${locale}`}/blog`,
+      images: [OG_IMAGE],
+    },
+    alternates: buildAlternates(locale, "/blog"),
   };
 }
 

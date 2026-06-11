@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { unstable_setRequestLocale } from "next-intl/server";
 import Link from "next/link";
 import { SITE_CONFIG } from "@/lib/constants";
+import { buildAlternates, OG_IMAGE } from "@/lib/seo";
 import { EmergencyServiceJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 
 export async function generateMetadata({
@@ -30,16 +31,14 @@ export async function generateMetadata({
     title,
     description,
     keywords: "transport médicalisé casablanca, ambulance équipée casablanca, transport sanitaire maroc, ambulance réanimation casablanca",
-    openGraph: { title, description, url: `${SITE_CONFIG.url}/transport-medicalise-casablanca`, type: "website", locale: "fr_MA" },
-    alternates: {
-      canonical: `${SITE_CONFIG.url}/transport-medicalise-casablanca`,
-      languages: {
-        ar: `${SITE_CONFIG.url}/transport-medicalise-casablanca`,
-        "ar-MA": `${SITE_CONFIG.url}/ma/transport-medicalise-casablanca`,
-        fr: `${SITE_CONFIG.url}/fr/transport-medicalise-casablanca`,
-        en: `${SITE_CONFIG.url}/en/transport-medicalise-casablanca`,
-      },
+    openGraph: {
+      title,
+      description,
+      url: `${SITE_CONFIG.url}${locale === "ar" ? "" : `/${locale}`}/transport-medicalise-casablanca`,
+      type: "website",
+      images: [OG_IMAGE],
     },
+    alternates: buildAlternates(locale, "/transport-medicalise-casablanca"),
   };
 }
 

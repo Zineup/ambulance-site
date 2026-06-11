@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import { getTranslations, unstable_setRequestLocale } from "next-intl/server";
 import { SITE_CONFIG } from "@/lib/constants";
+import { buildAlternates, OG_IMAGE } from "@/lib/seo";
 import { MedicalBusinessJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import ServicesDetailClient from "./ServicesDetailClient";
 
@@ -9,9 +10,6 @@ export async function generateMetadata({
 }: {
   params: { locale: string };
 }): Promise<Metadata> {
-  const t = await getTranslations({ locale, namespace: "services" });
-  const tm = await getTranslations({ locale, namespace: "meta" });
-
   const title =
     locale === "fr"
       ? "Services d'ambulance au Maroc | Transport malades, Urgences, Accompagnement"
@@ -34,10 +32,9 @@ export async function generateMetadata({
       description,
       url: `${SITE_CONFIG.url}/services`,
       type: "website",
+      images: [OG_IMAGE],
     },
-    alternates: {
-      canonical: `${SITE_CONFIG.url}/services`,
-    },
+    alternates: buildAlternates(locale, "/services"),
   };
 }
 

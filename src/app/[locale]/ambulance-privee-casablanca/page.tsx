@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { unstable_setRequestLocale } from "next-intl/server";
 import Link from "next/link";
 import { SITE_CONFIG } from "@/lib/constants";
+import { buildAlternates, OG_IMAGE } from "@/lib/seo";
 import { EmergencyServiceJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 
 export async function generateMetadata({
@@ -33,19 +34,11 @@ export async function generateMetadata({
     openGraph: {
       title,
       description,
-      url: `${SITE_CONFIG.url}/ambulance-privee-casablanca`,
+      url: `${SITE_CONFIG.url}${locale === "ar" ? "" : `/${locale}`}/ambulance-privee-casablanca`,
       type: "website",
-      locale: "fr_MA",
+      images: [OG_IMAGE],
     },
-    alternates: {
-      canonical: `${SITE_CONFIG.url}/ambulance-privee-casablanca`,
-      languages: {
-        ar: `${SITE_CONFIG.url}/ambulance-privee-casablanca`,
-        "ar-MA": `${SITE_CONFIG.url}/ma/ambulance-privee-casablanca`,
-        fr: `${SITE_CONFIG.url}/fr/ambulance-privee-casablanca`,
-        en: `${SITE_CONFIG.url}/en/ambulance-privee-casablanca`,
-      },
-    },
+    alternates: buildAlternates(locale, "/ambulance-privee-casablanca"),
   };
 }
 
