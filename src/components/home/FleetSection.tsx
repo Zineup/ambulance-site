@@ -9,10 +9,9 @@ import { useCallback, useEffect, useState } from "react";
 // puis ajoute son chemin "/images/mon-fichier.jpg" dans ce tableau.
 // Si un fichier n'existe pas encore, son slide est automatiquement masqué.
 const FLEET_PHOTOS = [
-  "/images/ambulance-fleet.jpg",
-  "/images/ambulance-1.jpg",
-  "/images/ambulance-2.jpg",
-  "/images/ambulance-3.jpg",
+  "/images/ambulance-1.png",
+  "/images/ambulance-2.png",
+  "/images/ambulance-3.png",
   "/images/ambulance-4.jpg",
 ];
 
