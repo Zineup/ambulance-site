@@ -199,9 +199,9 @@ export type City = (typeof CITIES)[number];
 // src/app/[locale]/blog/[slug]/page.tsx. Used to expose blog posts in the sitemap.
 export const BLOG_SLUGS: Record<string, string[]> = {
   ar: [
-    "kifach-tatlob-isaf-f-maghrib",
-    "nakl-marda-bayn-lmodon",
-    "ambulance-privee-maroc-khadamat",
+    "kayfa-tatlob-isaf-fil-maghrib",
+    "nakl-marda-bayn-modon",
+    "ambulance-khassa-maghrib",
   ],
   ma: [
     "kifach-tatlob-isaf-f-maghrib",
