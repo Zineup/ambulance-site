@@ -1,7 +1,9 @@
 import { Metadata } from "next";
-import { getTranslations, unstable_setRequestLocale } from "next-intl/server";
+import { unstable_setRequestLocale } from "next-intl/server";
+import { notFound } from "next/navigation";
 import { SITE_CONFIG } from "@/lib/constants";
-import { BreadcrumbJsonLd } from "@/components/JsonLd";
+import { OG_IMAGE, localePrefix } from "@/lib/seo";
+import { BreadcrumbJsonLd, ArticleJsonLd } from "@/components/JsonLd";
 import BlogPostClient from "./BlogPostClient";
 
 const blogContent: Record<string, Record<string, { title: string; content: string[] }>> = {
@@ -119,16 +121,21 @@ export async function generateMetadata({
   const post = blogContent[locale]?.[slug];
   if (!post) return {};
 
+  // Blog post slugs differ per language, so there is no clean cross-locale
+  // hreflang mapping — we emit a self-referencing canonical only.
+  const url = `${SITE_CONFIG.url}${localePrefix(locale)}/blog/${slug}`;
+
   return {
     title: `${post.title} | ${SITE_CONFIG.name}`,
     description: post.content[0],
     openGraph: {
       title: post.title,
       description: post.content[0],
-      url: `${SITE_CONFIG.url}/blog/${slug}`,
+      url,
       type: "article",
+      images: [OG_IMAGE],
     },
-    alternates: { canonical: `${SITE_CONFIG.url}/blog/${slug}` },
+    alternates: { canonical: url },
   };
 }
 
@@ -139,14 +146,23 @@ export default async function BlogPostPage({
 }) {
   unstable_setRequestLocale(locale);
   const post = blogContent[locale]?.[slug];
+  if (!post) notFound();
+
+  const prefix = locale === "ar" ? "" : `/${locale}`;
 
   return (
     <div className="flex flex-col">
+      <ArticleJsonLd
+        title={post.title}
+        description={post.content[0]}
+        url={`${SITE_CONFIG.url}${prefix}/blog/${slug}`}
+        locale={locale}
+      />
       <BreadcrumbJsonLd
         items={[
-          { name: locale === "fr" ? "Accueil" : locale === "en" ? "Home" : "الرئيسية", item: "/" },
-          { name: locale === "fr" ? "Blog" : locale === "en" ? "Blog" : "المدونة", item: "/blog" },
-          { name: post?.title || slug, item: `/blog/${slug}` },
+          { name: locale === "fr" ? "Accueil" : locale === "en" ? "Home" : "الرئيسية", item: `${prefix}/` },
+          { name: locale === "fr" ? "Blog" : locale === "en" ? "Blog" : "المدونة", item: `${prefix}/blog` },
+          { name: post.title, item: `${prefix}/blog/${slug}` },
         ]}
       />
       <BlogPostClient slug={slug} locale={locale} post={post} />

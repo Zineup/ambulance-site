@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { unstable_setRequestLocale } from "next-intl/server";
 import Link from "next/link";
 import { SITE_CONFIG, QUARTIERS_CASABLANCA, CITIES } from "@/lib/constants";
+import { buildAlternates, OG_IMAGE } from "@/lib/seo";
 import { EmergencyServiceJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 
 export async function generateMetadata({
@@ -30,16 +31,14 @@ export async function generateMetadata({
     title,
     description,
     keywords: "zones desservies ambulance casablanca, ambulance mohammedia, ambulance bouskoura, ambulance berrechid, ambulance dar bouazza, ambulance nouaceur",
-    openGraph: { title, description, url: `${SITE_CONFIG.url}/zones-desservies`, type: "website", locale: "fr_MA" },
-    alternates: {
-      canonical: `${SITE_CONFIG.url}/zones-desservies`,
-      languages: {
-        ar: `${SITE_CONFIG.url}/zones-desservies`,
-        "ar-MA": `${SITE_CONFIG.url}/ma/zones-desservies`,
-        fr: `${SITE_CONFIG.url}/fr/zones-desservies`,
-        en: `${SITE_CONFIG.url}/en/zones-desservies`,
-      },
+    openGraph: {
+      title,
+      description,
+      url: `${SITE_CONFIG.url}${locale === "ar" ? "" : `/${locale}`}/zones-desservies`,
+      type: "website",
+      images: [OG_IMAGE],
     },
+    alternates: buildAlternates(locale, "/zones-desservies"),
   };
 }
 

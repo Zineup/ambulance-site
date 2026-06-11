@@ -3,6 +3,7 @@ import { getTranslations, unstable_setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { SITE_CONFIG, QUARTIERS_CASABLANCA, SERVICES } from "@/lib/constants";
+import { buildAlternates, OG_IMAGE } from "@/lib/seo";
 import { MedicalBusinessJsonLd, BreadcrumbJsonLd, EmergencyServiceJsonLd } from "@/components/JsonLd";
 
 function getQuartier(slug: string) {
@@ -51,18 +52,11 @@ export async function generateMetadata({
     openGraph: {
       title,
       description,
-      url: `${SITE_CONFIG.url}/villes/${quartierSlug}`,
+      url: `${SITE_CONFIG.url}${locale === "ar" ? "" : `/${locale}`}/villes/${quartierSlug}`,
       type: "website",
+      images: [OG_IMAGE],
     },
-    alternates: {
-      canonical: `${SITE_CONFIG.url}/villes/${quartierSlug}`,
-      languages: {
-        ar: `${SITE_CONFIG.url}/villes/${quartierSlug}`,
-        "ar-MA": `${SITE_CONFIG.url}/ma/villes/${quartierSlug}`,
-        fr: `${SITE_CONFIG.url}/fr/villes/${quartierSlug}`,
-        en: `${SITE_CONFIG.url}/en/villes/${quartierSlug}`,
-      },
-    },
+    alternates: buildAlternates(locale, `/villes/${quartierSlug}`),
   };
 }
 

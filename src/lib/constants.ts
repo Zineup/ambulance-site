@@ -194,3 +194,28 @@ export const CITIES = [
 ] as const;
 
 export type City = (typeof CITIES)[number];
+
+// Blog post slugs per locale. Must stay in sync with the `blogContent` map in
+// src/app/[locale]/blog/[slug]/page.tsx. Used to expose blog posts in the sitemap.
+export const BLOG_SLUGS: Record<string, string[]> = {
+  ar: [
+    "kifach-tatlob-isaf-f-maghrib",
+    "nakl-marda-bayn-lmodon",
+    "ambulance-privee-maroc-khadamat",
+  ],
+  ma: [
+    "kifach-tatlob-isaf-f-maghrib",
+    "nakl-marda-bayn-lmodon",
+    "ambulance-privee-maroc-khadamat",
+  ],
+  fr: [
+    "comment-appeler-ambulance-maroc",
+    "transport-malades-interurbain-maroc",
+    "ambulance-privee-maroc-services-tarifs",
+  ],
+  en: [
+    "how-to-call-ambulance-morocco",
+    "intercity-patient-transport-morocco",
+    "private-ambulance-morocco-services-prices",
+  ],
+};

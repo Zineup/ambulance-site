@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { unstable_setRequestLocale } from "next-intl/server";
 import Link from "next/link";
 import { SITE_CONFIG } from "@/lib/constants";
+import { buildAlternates, OG_IMAGE } from "@/lib/seo";
 import { EmergencyServiceJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 
 export async function generateMetadata({
@@ -30,16 +31,14 @@ export async function generateMetadata({
     title,
     description,
     keywords: "rapatriement sanitaire maroc, transport médical longue distance, ambulance interurbain maroc, rapatriement médical casablanca",
-    openGraph: { title, description, url: `${SITE_CONFIG.url}/rapatriement-sanitaire-maroc`, type: "website", locale: "fr_MA" },
-    alternates: {
-      canonical: `${SITE_CONFIG.url}/rapatriement-sanitaire-maroc`,
-      languages: {
-        ar: `${SITE_CONFIG.url}/rapatriement-sanitaire-maroc`,
-        "ar-MA": `${SITE_CONFIG.url}/ma/rapatriement-sanitaire-maroc`,
-        fr: `${SITE_CONFIG.url}/fr/rapatriement-sanitaire-maroc`,
-        en: `${SITE_CONFIG.url}/en/rapatriement-sanitaire-maroc`,
-      },
+    openGraph: {
+      title,
+      description,
+      url: `${SITE_CONFIG.url}${locale === "ar" ? "" : `/${locale}`}/rapatriement-sanitaire-maroc`,
+      type: "website",
+      images: [OG_IMAGE],
     },
+    alternates: buildAlternates(locale, "/rapatriement-sanitaire-maroc"),
   };
 }
 

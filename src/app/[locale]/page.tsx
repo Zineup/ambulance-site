@@ -6,16 +6,14 @@ import TrustSection from "@/components/home/TrustSection";
 import FleetSection from "@/components/home/FleetSection";
 import FAQSection from "@/components/home/FAQSection";
 import ReviewsSection from "@/components/home/ReviewsSection";
-import { MedicalBusinessJsonLd, EmergencyServiceJsonLd } from "@/components/JsonLd";
-import { SITE_CONFIG } from "@/lib/constants";
+import { MedicalBusinessJsonLd, EmergencyServiceJsonLd, FaqJsonLd } from "@/components/JsonLd";
+import { buildAlternates, OG_IMAGE } from "@/lib/seo";
 
 export async function generateMetadata({
   params: { locale },
 }: {
   params: { locale: string };
 }): Promise<Metadata> {
-  const t = await getTranslations({ locale, namespace: "metadata" });
-
   let title = "Casa Ambulance - Ambulance Privée Casablanca | Urgence & Transport Médicalisé 24/7";
   let description = "Besoin d'une ambulance à Casablanca ? Casa Ambulance, ambulance privée disponible 24h/24. Transport médicalisé, SOS ambulance, intervention rapide.";
   if (locale === "ma" || locale === "ar") {
@@ -34,21 +32,14 @@ export async function generateMetadata({
       description,
       type: "website",
       locale: locale,
+      images: [OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title: title,
       description: description,
     },
-    alternates: {
-      canonical: SITE_CONFIG.url,
-      languages: {
-        ar: `${SITE_CONFIG.url}`,
-        "ar-MA": `${SITE_CONFIG.url}/ma`,
-        fr: `${SITE_CONFIG.url}/fr`,
-        en: `${SITE_CONFIG.url}/en`,
-      },
-    },
+    alternates: buildAlternates(locale, ""),
   };
 }
 
@@ -73,6 +64,7 @@ export default async function HomePage({
     <div className="flex flex-col">
       <MedicalBusinessJsonLd locale={locale} />
       <EmergencyServiceJsonLd locale={locale} />
+      <FaqJsonLd items={faqItems} />
       <HeroSection />
       <ServicesSection />
       <FleetSection />

@@ -3,8 +3,8 @@ import { getTranslations, unstable_setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { SITE_CONFIG, SERVICES } from "@/lib/constants";
+import { buildAlternates, OG_IMAGE } from "@/lib/seo";
 import { MedicalBusinessJsonLd, BreadcrumbJsonLd, EmergencyServiceJsonLd } from "@/components/JsonLd";
-import { locales } from "@/i18n";
 
 function getService(slug: string) {
   return SERVICES.find((s) => s.slug === slug);
@@ -52,18 +52,11 @@ export async function generateMetadata({
     openGraph: {
       title,
       description,
-      url: `${SITE_CONFIG.url}/services/${slug}`,
+      url: `${SITE_CONFIG.url}${locale === "ar" ? "" : `/${locale}`}/services/${slug}`,
       type: "website",
+      images: [OG_IMAGE],
     },
-    alternates: {
-      canonical: `${SITE_CONFIG.url}/services/${slug}`,
-      languages: {
-        ar: `${SITE_CONFIG.url}/services/${slug}`,
-        "ar-MA": `${SITE_CONFIG.url}/ma/services/${slug}`,
-        fr: `${SITE_CONFIG.url}/fr/services/${slug}`,
-        en: `${SITE_CONFIG.url}/en/services/${slug}`,
-      },
-    },
+    alternates: buildAlternates(locale, `/services/${slug}`),
   };
 }
 

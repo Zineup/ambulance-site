@@ -73,7 +73,8 @@ export default function FleetSection() {
                   width={1200}
                   height={600}
                   onError={() => handleImageError(src)}
-                  priority={index === 0}
+                  loading="lazy"
+                  sizes="(max-width: 768px) 100vw, 1200px"
                   className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-in-out ${
                     index === current ? "opacity-100" : "opacity-0 pointer-events-none"
                   }`}

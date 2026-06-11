@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import { getTranslations, unstable_setRequestLocale } from "next-intl/server";
 import { SITE_CONFIG } from "@/lib/constants";
+import { buildAlternates, OG_IMAGE } from "@/lib/seo";
 import { MedicalBusinessJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import ContactClient from "./ContactClient";
 
@@ -26,8 +27,13 @@ export async function generateMetadata({
   return {
     title,
     description,
-    openGraph: { title, description, url: `${SITE_CONFIG.url}/contact` },
-    alternates: { canonical: `${SITE_CONFIG.url}/contact` },
+    openGraph: {
+      title,
+      description,
+      url: `${SITE_CONFIG.url}${locale === "ar" ? "" : `/${locale}`}/contact`,
+      images: [OG_IMAGE],
+    },
+    alternates: buildAlternates(locale, "/contact"),
   };
 }
 

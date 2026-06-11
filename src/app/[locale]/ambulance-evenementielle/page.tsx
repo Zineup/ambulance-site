@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { unstable_setRequestLocale } from "next-intl/server";
 import Link from "next/link";
 import { SITE_CONFIG } from "@/lib/constants";
+import { buildAlternates, OG_IMAGE } from "@/lib/seo";
 import { EmergencyServiceJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 
 export async function generateMetadata({
@@ -30,16 +31,14 @@ export async function generateMetadata({
     title,
     description,
     keywords: "ambulance événementielle casablanca, couverture médicale événement maroc, ambulance festival casablanca, secours événementiel",
-    openGraph: { title, description, url: `${SITE_CONFIG.url}/ambulance-evenementielle`, type: "website", locale: "fr_MA" },
-    alternates: {
-      canonical: `${SITE_CONFIG.url}/ambulance-evenementielle`,
-      languages: {
-        ar: `${SITE_CONFIG.url}/ambulance-evenementielle`,
-        "ar-MA": `${SITE_CONFIG.url}/ma/ambulance-evenementielle`,
-        fr: `${SITE_CONFIG.url}/fr/ambulance-evenementielle`,
-        en: `${SITE_CONFIG.url}/en/ambulance-evenementielle`,
-      },
+    openGraph: {
+      title,
+      description,
+      url: `${SITE_CONFIG.url}${locale === "ar" ? "" : `/${locale}`}/ambulance-evenementielle`,
+      type: "website",
+      images: [OG_IMAGE],
     },
+    alternates: buildAlternates(locale, "/ambulance-evenementielle"),
   };
 }
 

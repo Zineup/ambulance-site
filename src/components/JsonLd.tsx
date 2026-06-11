@@ -1,5 +1,19 @@
 import { SITE_CONFIG } from "@/lib/constants";
 
+// Renders a JSON-LD block as a standard <script type="application/ld+json">.
+// We escape "<" to < so a value containing "</script>" can never break out
+// of the script element (valid JSON, and Google parses it fine).
+function JsonLdScript({ data }: { data: Record<string, unknown> }) {
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(data).replace(/</g, "\\u003c"),
+      }}
+    />
+  );
+}
+
 export function LocalBusinessJsonLd({
   locale,
   name,
@@ -47,12 +61,7 @@ export function LocalBusinessJsonLd({
     },
   };
 
-  return (
-    <div
-      style={{ display: "none" }}
-      dangerouslySetInnerHTML={{ __html: `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` }}
-    />
-  );
+  return <JsonLdScript data={jsonLd} />;
 }
 
 export function MedicalBusinessJsonLd({ locale }: { locale: string }) {
@@ -129,12 +138,7 @@ export function MedicalBusinessJsonLd({ locale }: { locale: string }) {
     ],
   };
 
-  return (
-    <div
-      style={{ display: "none" }}
-      dangerouslySetInnerHTML={{ __html: `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` }}
-    />
-  );
+  return <JsonLdScript data={jsonLd} />;
 }
 
 export function OrganizationJsonLd({ locale }: { locale: string }) {
@@ -157,12 +161,7 @@ export function OrganizationJsonLd({ locale }: { locale: string }) {
     sameAs: [SITE_CONFIG.social.facebook, SITE_CONFIG.social.instagram],
   };
 
-  return (
-    <div
-      style={{ display: "none" }}
-      dangerouslySetInnerHTML={{ __html: `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` }}
-    />
-  );
+  return <JsonLdScript data={jsonLd} />;
 }
 
 export function EmergencyServiceJsonLd({ locale }: { locale: string }) {
@@ -212,12 +211,7 @@ export function EmergencyServiceJsonLd({ locale }: { locale: string }) {
     },
   };
 
-  return (
-    <div
-      style={{ display: "none" }}
-      dangerouslySetInnerHTML={{ __html: `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` }}
-    />
-  );
+  return <JsonLdScript data={jsonLd} />;
 }
 
 export function BreadcrumbJsonLd({
@@ -232,14 +226,69 @@ export function BreadcrumbJsonLd({
       "@type": "ListItem",
       position: index + 1,
       name: item.name,
-      item: item.item,
+      // Breadcrumb items should be absolute URLs.
+      item: item.item.startsWith("http")
+        ? item.item
+        : `${SITE_CONFIG.url}${item.item}`,
     })),
   };
 
-  return (
-    <div
-      style={{ display: "none" }}
-      dangerouslySetInnerHTML={{ __html: `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` }}
-    />
-  );
+  return <JsonLdScript data={jsonLd} />;
+}
+
+export function FaqJsonLd({
+  items,
+}: {
+  items: { question: string; answer: string }[];
+}) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((it) => ({
+      "@type": "Question",
+      name: it.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: it.answer,
+      },
+    })),
+  };
+
+  return <JsonLdScript data={jsonLd} />;
+}
+
+export function ArticleJsonLd({
+  title,
+  description,
+  url,
+  locale,
+  image,
+}: {
+  title: string;
+  description: string;
+  url: string;
+  locale: string;
+  image?: string;
+}) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: title,
+    description: description,
+    image: image || `${SITE_CONFIG.url}/images/ambulance-4.jpg`,
+    inLanguage: locale === "ma" ? "ar-MA" : locale,
+    url: url,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    author: { "@type": "Organization", name: "Casa Ambulance" },
+    publisher: {
+      "@type": "Organization",
+      name: "Casa Ambulance",
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_CONFIG.url}/favicon.svg`,
+      },
+    },
+  };
+
+  return <JsonLdScript data={jsonLd} />;
 }
